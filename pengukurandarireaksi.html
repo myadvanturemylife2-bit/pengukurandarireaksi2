@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alat Ukur Laboratorium</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f4f4f4;
+      margin:0;
+      padding:20px;
+    }
+
+    .container{
+      max-width:900px;
+      margin:auto;
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align:center;
+      color:#333;
+    }
+
+    .input-box{
+      margin-bottom:15px;
+    }
+
+    input{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      font-size:16px;
+    }
+
+    .wacana{
+      margin-top:20px;
+      line-height:1.8;
+      text-align:justify;
+    }
+
+    .question{
+      margin-top:25px;
+      font-size:18px;
+      font-weight:bold;
+    }
+
+    .options{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:20px;
+    }
+
+    .option{
+      padding:12px 18px;
+      background:#3498db;
+      color:white;
+      border-radius:10px;
+      cursor:grab;
+      user-select:none;
+    }
+
+    .drop-area{
+      margin-top:25px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .drop-box{
+      flex:1;
+      min-width:250px;
+      min-height:120px;
+      border:3px dashed #888;
+      border-radius:12px;
+      padding:15px;
+      background:#fafafa;
+    }
+
+    .drop-box h3{
+      margin-top:0;
+    }
+
+    .submit-btn{
+      margin-top:30px;
+      padding:12px 20px;
+      border:none;
+      background:green;
+      color:white;
+      border-radius:10px;
+      font-size:18px;
+      cursor:pointer;
+    }
+
+    .result{
+      margin-top:25px;
+      padding:20px;
+      border-radius:12px;
+      display:none;
+      font-size:18px;
+      line-height:1.8;
+    }
+
+    .correct{
+      background:#d4edda;
+      color:#155724;
+    }
+
+    .wrong{
+      background:#f8d7da;
+      color:#721c24;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Aktivitas Laboratorium Kimia</h1>
+
+  <div class="input-box">
+    <label>Nama</label>
+    <input type="text" id="nama" placeholder="Masukkan nama">
+  </div>
+
+  <div class="input-box">
+    <label>Kelas</label>
+    <input type="text" id="kelas" placeholder="Masukkan kelas">
+  </div>
+
+  <div class="wacana">
+    Di laboratorium kimia, sekelompok siswa melakukan percobaan dengan mereaksikan serbuk natrium karbonat (Na₂CO₃) dan larutan asam klorida (HCl). Sebelum kedua zat dicampurkan, siswa terlebih dahulu menentukan banyaknya serbuk yang akan digunakan sebanyak 5 gram dan menentukan banyaknya larutan sebanyak 50 mL. Setelah itu, kedua zat dicampurkan ke dalam wadah percobaan. Ketika reaksi berlangsung, terlihat gelembung-gelembung gas yang menandakan terbentuknya karbon dioksida (CO₂). Selain menghasilkan gas, reaksi tersebut juga membentuk natrium klorida (NaCl) dan air (H₂O).
+  </div>
+
+  <div class="question">
+    Drag dan drop alat yang tepat ke tempat jawaban.
+  </div>
+
+  <div class="options">
+    <div class="option" draggable="true">Pipet Tetes</div>
+    <div class="option" draggable="true">Gelas Kimia</div>
+    <div class="option" draggable="true">Gelas Ukur</div>
+    <div class="option" draggable="true">Neraca</div>
+    <div class="option" draggable="true">Tabung Reaksi</div>
+    <div class="option" draggable="true">Erlenmeyer</div>
+  </div>
+
+  <div class="drop-area">
+
+    <div class="drop-box" id="massaBox">
+      <h3>Alat untuk mengukur berat serbuk</h3>
+    </div>
+
+    <div class="drop-box" id="volumeBox">
+      <h3>Alat untuk mengukur banyaknya larutan</h3>
+    </div>
+
+  </div>
+
+  <button class="submit-btn" onclick="cekJawaban()">Submit Jawaban</button>
+
+  <div id="hasil" class="result"></div>
+
+</div>
+
+<script>
+
+let draggedItem = null;
+
+const options = document.querySelectorAll('.option');
+
+options.forEach(option => {
+  option.addEventListener('dragstart', () => {
+    draggedItem = option;
+  });
+});
+
+const dropBoxes = document.querySelectorAll('.drop-box');
+
+dropBoxes.forEach(box => {
+
+  box.addEventListener('dragover', (e) => {
+    e.preventDefault();
+  });
+
+  box.addEventListener('drop', () => {
+    box.appendChild(draggedItem);
+  });
+
+});
+
+function cekJawaban(){
+
+  const nama = document.getElementById("nama").value;
+  const kelas = document.getElementById("kelas").value;
+
+  const massaBox = document.getElementById("massaBox").innerText;
+  const volumeBox = document.getElementById("volumeBox").innerText;
+
+  let benar = false;
+
+  if(
+    massaBox.includes("Neraca") &&
+    volumeBox.includes("Gelas Ukur")
+  ){
+    benar = true;
+  }
+
+  const hasil = document.getElementById("hasil");
+
+  if(benar){
+
+    hasil.style.display = "block";
+    hasil.className = "result correct";
+
+    hasil.innerHTML = `
+      <h2>Jawaban Benar</h2>
+      <p>Tepuk tangan untuk kamu.</p>
+      <p>Kamu berhasil memilih alat ukur yang tepat.</p>
+      <p>Terus semangat belajar kimia dan tetap teliti saat praktikum.</p>
+
+      <hr>
+
+      <b>Jawaban yang benar:</b><br><br>
+
+      Untuk mengukur berat serbuk menggunakan neraca dan gelas kimia.<br>
+      Untuk mengukur banyaknya larutan menggunakan gelas ukur.
+    `;
+
+  } else {
+
+    hasil.style.display = "block";
+    hasil.className = "result wrong";
+
+    hasil.innerHTML = `
+      <h2>Jawaban Belum Tepat</h2>
+      <p>Jangan menyerah, coba perhatikan kembali fungsi alat laboratorium.</p>
+      <p>Kamu pasti bisa memahami materi ini.</p>
+
+      <hr>
+
+      <b>Jawaban yang benar:</b><br><br>
+
+      Untuk mengukur berat serbuk menggunakan neraca dan gelas kimia.<br>
+      Untuk mengukur banyaknya larutan menggunakan gelas ukur.
+    `;
+
+  }
+
+  fetch("https://formspree.io/f/xaqkndwl", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      nama: nama,
+      kelas: kelas,
+      jawaban_massa: massaBox,
+      jawaban_volume: volumeBox,
+      hasil: benar ? "Benar" : "Salah"
+    })
+  });
+
+}
+
+</script>
+
+</body>
+</html>
